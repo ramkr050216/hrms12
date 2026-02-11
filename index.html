@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2>Dashboard Overview</h2>
+        <p class="text-muted">Welcome to the Human Resource Management System.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card stats-card text-center p-4">
+            <div class="card-body">
+                <i class="fas fa-user-tie fa-3x mb-3 text-primary"></i>
+                <h3 class="card-title">{{ emp_count }}</h3>
+                <p class="card-text text-muted">Total Employees</p>
+                <a href="{{ url_for('employees') }}" class="btn btn-outline-primary btn-sm">Manage Employees</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card stats-card text-center p-4">
+            <div class="card-body">
+                <i class="fas fa-calendar-check fa-3x mb-3 text-success"></i>
+                <h3 class="card-title">{{ att_count }}</h3>
+                <p class="card-text text-muted">Attendance Records</p>
+                <a href="{{ url_for('attendance') }}" class="btn btn-outline-success btn-sm">View Logs</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card stats-card text-center p-4">
+            <div class="card-body">
+                <i class="fas fa-chart-line fa-3x mb-3 text-info"></i>
+                <h3 class="card-title">Active</h3>
+                <p class="card-text text-muted">System Status</p>
+                <span class="badge bg-success">Online</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card p-4 bg-light shadow-sm">
+            <h4>Quick Actions</h4>
+            <div class="d-flex gap-3 mt-3">
+                <a href="{{ url_for('employees') }}" class="btn btn-primary"><i class="fas fa-plus me-2"></i>New Employee</a>
+                <a href="{{ url_for('attendance') }}" class="btn btn-success"><i class="fas fa-check me-2"></i>Mark Attendance</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
